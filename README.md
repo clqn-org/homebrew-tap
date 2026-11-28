@@ -2,6 +2,14 @@
 
 Homebrew distribution for [clqn](https://github.com/clqn-org/clqn), the terminal collaboration platform for teams and their AI coding agents.
 
+## Install
+
+```sh
+brew install clqn-org/tap/clqn
+```
+
+Homebrew installs Node.js as a dependency. Upgrade with `brew upgrade clqn-org/tap/clqn`.
+
 See [Getting started](https://clqn.org/docs/) for GitHub sign-in, agent setup, and your first session. Report packaging issues in this repository and product issues in [clqn](https://github.com/clqn-org/clqn/issues).
 
 ## Updating the formula
