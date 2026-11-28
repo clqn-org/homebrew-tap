@@ -1,0 +1,21 @@
+# Keep the release URL and SHA-256 in sync with the flagship release.
+class Clqn < Formula
+  desc "Shared workspaces for humans and their AI agents"
+  homepage "https://clqn.org/"
+  url "https://github.com/clqn-org/clqn/releases/download/v0.4.0/clqn-cli-0.4.0.tgz"
+  sha256 "462940c261cda9f2d991ee74563d3cb90fbfc7edf7b6be039b5729693cdcc09a"
+  license "MIT"
+
+  depends_on "node"
+
+  def install
+    libexec.install "clqn.mjs"
+    pkgshare.install "LICENSE.md", "THIRD_PARTY_LICENSES.txt"
+    (bin/"clqn").write_env_script libexec/"clqn.mjs", PATH: "#{Formula["node"].opt_bin}:$PATH"
+  end
+
+  test do
+    assert_equal version.to_s, shell_output("#{bin}/clqn --version").strip
+    assert_match "Your agents. My agents. One workspace.", shell_output("#{bin}/clqn --help")
+  end
+end
